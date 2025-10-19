@@ -1,4 +1,5 @@
 using System;
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Restaurants.Domain.RepositoryContracts;
 
@@ -12,19 +13,36 @@ public class Repository<T> : IRepository<T> where T : class
     {
         this._context = context;
     }
-    public async Task<List<T>> GetAllAsync()
+    public async Task<List<T>> GetAllAsync(string? includes = null)
     {
-        return await _context.Set<T>().ToListAsync();
+        var query = _context.Set<T>().AsQueryable();
+        if (!string.IsNullOrEmpty(includes))
+        {
+            query = query.Include(includes);
+        }
+
+        return await query.ToListAsync();
     }
 
-    public async Task<List<T>> GetAllAsync(Func<T, bool> predicate)
+    public async Task<List<T>> GetAllAsync(Expression<Func<T, bool>> predicate, string? includes = null)
     {
-        return await _context.Set<T>().Where(e => predicate(e)).ToListAsync();
+        var query = _context.Set<T>().AsQueryable();
+        if (!string.IsNullOrEmpty(includes))
+        {
+            query = query.Include(includes);
+        }
+        return await query.Where(predicate).ToListAsync();
+
     }
 
-    public async Task<T?> GetAsync(Func<T, bool> predicate)
+    public async Task<T?> GetAsync(Expression<Func<T, bool>> predicate, string? includes = null)
     {
-        return await _context.Set<T>().FirstOrDefaultAsync(e => predicate(e));
+        var query = _context.Set<T>().AsQueryable();
+        if (!string.IsNullOrEmpty(includes))
+        {
+            query = query.Include(includes);
+        }
+        return await query.FirstOrDefaultAsync(predicate);
     }
 
     public async Task<T?> GetByIdAsync(int id)

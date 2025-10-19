@@ -1,7 +1,6 @@
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Restaurants.Application.Dtos.Restaurants;
 using Restaurants.Application.ServiceContracts;
-using Restaurants.Domain.Entities;
 
 namespace Restaurants.API.Controllers
 {
@@ -15,13 +14,13 @@ namespace Restaurants.API.Controllers
             this._restaurantService = restaurantService;
         }
         [HttpGet]
-        public async Task<ActionResult<List<Restaurant>>> Get()
+        public async Task<ActionResult<List<RestaurantDto>>> Get()
         {
             return await _restaurantService.GetAllRestaurantsAsync();
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<Restaurant>> Get(int id)
+        public async Task<ActionResult<RestaurantDto>> Get(int id)
         {
             var restaurant = await _restaurantService.GetRestaurantByIdAsync(id);
             if (restaurant == null)

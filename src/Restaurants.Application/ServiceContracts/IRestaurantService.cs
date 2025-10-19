@@ -1,10 +1,10 @@
-using System;
-using Restaurants.Domain.Entities;
+
+using Restaurants.Application.Dtos.Restaurants;
 
 namespace Restaurants.Application.ServiceContracts;
 
 public interface IRestaurantService
 {
-    Task<List<Restaurant>> GetAllRestaurantsAsync();
-    Task<Restaurant?> GetRestaurantByIdAsync(int id);
+    Task<List<RestaurantDto>> GetAllRestaurantsAsync();
+    Task<RestaurantDto?> GetRestaurantByIdAsync(int id);
 }

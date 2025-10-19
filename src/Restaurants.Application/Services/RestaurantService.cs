@@ -1,25 +1,30 @@
-using System;
 using Restaurants.Application.ServiceContracts;
-using Restaurants.Domain.Entities;
 using Restaurants.Domain.RepositoryContracts;
+using AutoMapper;
+using Restaurants.Application.Dtos.Restaurants;
 
 namespace Restaurants.Application.Services;
 
 public class RestaurantService : IRestaurantService
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
 
-    public RestaurantService(IUnitOfWork unitOfWork)
+    public RestaurantService(IUnitOfWork unitOfWork, IMapper mapper)
     {
         this._unitOfWork = unitOfWork;
-    }
-    public async Task<List<Restaurant>> GetAllRestaurantsAsync()
-    {
-        return await _unitOfWork.Restaurants.GetAllAsync();
+        this._mapper = mapper;
     }
 
-    public async Task<Restaurant?> GetRestaurantByIdAsync(int id)
+    public async Task<List<RestaurantDto>> GetAllRestaurantsAsync()
     {
-        return await _unitOfWork.Restaurants.GetByIdAsync(id);
+        var restaurants = await _unitOfWork.Restaurants.GetAllAsync("Dishes");
+        return _mapper.Map<List<RestaurantDto>>(restaurants);
+    }
+
+    public async Task<RestaurantDto?> GetRestaurantByIdAsync(int id)
+    {
+        var restaurant = await _unitOfWork.Restaurants.GetAsync(r => r.Id == id, "Dishes");
+        return restaurant == null ? null : _mapper.Map<RestaurantDto>(restaurant);
     }
 }
