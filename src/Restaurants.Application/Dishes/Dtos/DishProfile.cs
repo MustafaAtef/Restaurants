@@ -1,8 +1,7 @@
 using AutoMapper;
-using Restaurants.Application.Dtos;
 using Restaurants.Domain.Entities;
 
-namespace Restaurants.Application.Dtos.Dishes;
+namespace Restaurants.Application.Dishes.Dtos;
 
 public class DishProfile : Profile
 {

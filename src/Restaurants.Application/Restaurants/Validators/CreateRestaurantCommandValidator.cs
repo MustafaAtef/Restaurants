@@ -1,12 +1,11 @@
-using System;
 using FluentValidation;
-using Restaurants.Application.Dtos.Restaurants;
+using Restaurants.Application.Restaurants.Commands.CreateRestaurant;
 
-namespace Restaurants.Application.Validators;
+namespace Restaurants.Application.Restaurants.Validators;
 
-public class CreateRestaurantDtoValidator : AbstractValidator<CreateRestaurantDto>
+public class CreateRestaurantCommandValidator : AbstractValidator<CreateRestaurantCommand>
 {
-    public CreateRestaurantDtoValidator()
+    public CreateRestaurantCommandValidator()
     {
         RuleFor(x => x.Name)
             .NotEmpty().WithMessage("Name is required.")
@@ -39,5 +38,8 @@ public class CreateRestaurantDtoValidator : AbstractValidator<CreateRestaurantDt
         RuleFor(x => x.PostalCode)
             .NotEmpty().WithMessage("Postal code is required.")
             .Matches(@"^\d{5}$").WithMessage("Postal code must consist of exactly 5 digits.");
+
+        RuleFor(x => x.HasDelivery)
+            .NotNull().WithMessage("HasDelivery is required.");
     }
 }

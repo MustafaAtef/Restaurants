@@ -13,6 +13,13 @@
   <ItemGroup>
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.0.0" />
+    <PackageReference Include="MediatR" Version="13.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Dishes/Commands/" />
+    <Folder Include="Dishes/Queries/" />
+    <Folder Include="Dishes/Validators/" />
   </ItemGroup>
 
 </Project>

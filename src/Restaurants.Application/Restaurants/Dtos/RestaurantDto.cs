@@ -1,7 +1,7 @@
 
 using Restaurants.Application.Dtos.Dishes;
 
-namespace Restaurants.Application.Dtos.Restaurants;
+namespace Restaurants.Application.Restaurants.Dtos;
 
 public class RestaurantDto
 {
