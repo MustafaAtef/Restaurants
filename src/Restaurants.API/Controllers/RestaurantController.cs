@@ -1,10 +1,10 @@
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Restaurants.Application.Dtos.Restaurants;
 using Restaurants.Application.Restaurants.Commands.CreateRestaurant;
 using Restaurants.Application.Restaurants.Commands.DeleteRestaurant;
 using Restaurants.Application.Restaurants.Commands.UpdateRestaurant;
+using Restaurants.Application.Restaurants.Dtos;
 using Restaurants.Application.Restaurants.Queries.GetAllRestaurants;
 using Restaurants.Application.Restaurants.Queries.GetRestaurantById;
 
@@ -35,11 +35,11 @@ namespace Restaurants.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<int>> Create(CreateRestaurantCommand createRestaurantCommand)
+        public async Task<ActionResult> Create(CreateRestaurantCommand createRestaurantCommand)
         {
             _validator.ValidateAndThrow(createRestaurantCommand);
-
-            return await _mediator.Send(createRestaurantCommand);
+            var restaurantId = await _mediator.Send(createRestaurantCommand);
+            return CreatedAtAction(nameof(Get), new { id = restaurantId }, null);
         }
 
         [HttpDelete("{id}")]

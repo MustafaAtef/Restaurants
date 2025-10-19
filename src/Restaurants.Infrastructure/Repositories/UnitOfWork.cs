@@ -25,6 +25,21 @@ public class UnitOfWork : IUnitOfWork
             return _restaurantRepository;
         }
     }
+
+    private IDishRepository? _dishRepository;
+
+    public IDishRepository Dishes
+    {
+        get
+        {
+            if (_dishRepository == null)
+            {
+                _dishRepository = new DishRepository(_appDbContext);
+            }
+            return _dishRepository;
+        }
+    }
+
     public async Task<int> SaveChangesAsync()
     {
         return await _appDbContext.SaveChangesAsync();

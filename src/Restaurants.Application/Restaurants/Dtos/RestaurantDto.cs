@@ -1,5 +1,5 @@
 
-using Restaurants.Application.Dtos.Dishes;
+using Restaurants.Application.Dishes.Dtos;
 
 namespace Restaurants.Application.Restaurants.Dtos;
 

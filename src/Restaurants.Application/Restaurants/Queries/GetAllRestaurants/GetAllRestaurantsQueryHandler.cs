@@ -1,5 +1,5 @@
 using MediatR;
-using Restaurants.Application.Dtos.Restaurants;
+using Restaurants.Application.Restaurants.Dtos;
 using Restaurants.Domain.RepositoryContracts;
 
 namespace Restaurants.Application.Restaurants.Queries.GetAllRestaurants;

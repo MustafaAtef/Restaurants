@@ -1,7 +1,6 @@
-using System;
 using AutoMapper;
 using MediatR;
-using Restaurants.Application.Dtos.Restaurants;
+using Restaurants.Application.Restaurants.Dtos;
 using Restaurants.Domain.Exceptions;
 using Restaurants.Domain.RepositoryContracts;
 
