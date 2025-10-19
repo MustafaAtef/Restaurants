@@ -1,3 +1,4 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Restaurants.Application.Dtos.Restaurants;
 using Restaurants.Application.ServiceContracts;
@@ -9,9 +10,12 @@ namespace Restaurants.API.Controllers
     public class RestaurantController : ControllerBase
     {
         private readonly IRestaurantService _restaurantService;
-        public RestaurantController(IRestaurantService restaurantService)
+        private readonly IValidator<CreateRestaurantDto> _validator;
+
+        public RestaurantController(IRestaurantService restaurantService, IValidator<CreateRestaurantDto> validator)
         {
             this._restaurantService = restaurantService;
+            this._validator = validator;
         }
         [HttpGet]
         public async Task<ActionResult<List<RestaurantDto>>> Get()
@@ -26,6 +30,14 @@ namespace Restaurants.API.Controllers
             if (restaurant == null)
                 return NotFound();
             return restaurant;
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<RestaurantDto>> Create(CreateRestaurantDto createRestaurantDto)
+        {
+            _validator.ValidateAndThrow(createRestaurantDto);
+
+            return await _restaurantService.CreateRestaurantAsync(createRestaurantDto);
         }
     }
 }
