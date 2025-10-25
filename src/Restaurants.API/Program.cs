@@ -1,28 +1,15 @@
 using Restaurants.API.Middlewares;
 using Restaurants.Application.Extensions;
-using Restaurants.Domain.RepositoryContracts;
-using Restaurants.Infrastructure.Database;
+using Restaurants.Domain.Entities;
 using Restaurants.Infrastructure.Database.Seeders;
-using Restaurants.Infrastructure.Repositories;
+using Restaurants.Infrastructure.Extensions;
+using Restaurants.API.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers()
-.ConfigureApiBehaviorOptions(options =>
-{
-    options.SuppressModelStateInvalidFilter = true;
-});
-
-builder.Services.AddAppDbContext(builder.Configuration);
-
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
+builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationServices();
-// Add Swagger/OpenAPI services
-builder.Services.AddSwaggerGen();
-
-
-
+builder.AddPresentationServices();
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -39,7 +26,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "SocialMediaAPI v1"));
 }
-
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapGroup("/api/identity").WithTags("Identity").MapIdentityApi<User>();
 app.MapControllers();
 
 app.Run();

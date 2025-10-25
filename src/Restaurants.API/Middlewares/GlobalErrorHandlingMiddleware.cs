@@ -90,7 +90,7 @@ public class GlobalErrorHandlingMiddleware
 
             await context.Response.WriteAsJsonAsync(response);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             // Set the response status code and content using ProblemDetails
             var response = new ProblemDetails
