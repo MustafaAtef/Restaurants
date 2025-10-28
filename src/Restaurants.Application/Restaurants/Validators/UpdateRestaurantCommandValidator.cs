@@ -1,4 +1,5 @@
 using FluentValidation;
+
 using Restaurants.Application.Restaurants.Commands.UpdateRestaurant;
 
 namespace Restaurants.Application.Restaurants.Validators;

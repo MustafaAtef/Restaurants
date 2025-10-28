@@ -1,4 +1,6 @@
-using System;
+using Microsoft.AspNetCore.Identity;
+
+using Restaurants.Domain.Constants;
 using Restaurants.Domain.Entities;
 
 namespace Restaurants.Infrastructure.Database.Seeders;
@@ -14,13 +16,19 @@ public class RestaurantsSeeder
 
     public async Task SeedAsync()
     {
-        if (await _appDbContext.Database.CanConnectAsync())
+        if (await _appDbContext.Database.CanConnectAsync().ConfigureAwait(false))
         {
             if (!_appDbContext.Restaurants.Any())
             {
                 var restaurants = _getRestaurants();
                 _appDbContext.Restaurants.AddRange(restaurants);
-                await _appDbContext.SaveChangesAsync();
+                await _appDbContext.SaveChangesAsync().ConfigureAwait(false);
+            }
+            if (!_appDbContext.Roles.Any())
+            {
+                var roles = _getUserRoles();
+                _appDbContext.Roles.AddRange(roles);
+                await _appDbContext.SaveChangesAsync().ConfigureAwait(false);
             }
         }
     }
@@ -38,28 +46,28 @@ public class RestaurantsSeeder
                 HasDelivery = true,
                 Dishes =
                 [
-                    new ()
+                    new()
                     {
                         Name = "Nashville Hot Chicken",
                         Description = "Nashville Hot Chicken (10 pcs.)",
                         Price = 10.30M,
                     },
 
-                    new ()
+                    new()
                     {
                         Name = "Chicken Nuggets",
                         Description = "Chicken Nuggets (5 pcs.)",
                         Price = 5.30M,
                     },
                 ],
-                Address = new ()
+                Address = new()
                 {
                     City = "London",
                     Street = "Cork St 5",
                     PostalCode = "WC2N 5DU"
                 }
             },
-            new ()
+            new()
             {
                 Name = "McDonald",
                 Category = "Fast Food",
@@ -77,5 +85,28 @@ public class RestaurantsSeeder
         ];
 
         return restaurants;
+    }
+
+    private List<IdentityRole> _getUserRoles()
+    {
+        List<IdentityRole> roles = [
+            new IdentityRole
+            {
+                Name = UserRoles.Admin,
+                NormalizedName = UserRoles.Admin.ToUpper()
+            },
+            new IdentityRole
+            {
+                Name = UserRoles.User,
+                NormalizedName = UserRoles.User.ToUpper()
+            },
+            new IdentityRole
+            {
+                Name = UserRoles.Owner,
+                NormalizedName = UserRoles.Owner.ToUpper()
+            },
+        ];
+
+        return roles;
     }
 }

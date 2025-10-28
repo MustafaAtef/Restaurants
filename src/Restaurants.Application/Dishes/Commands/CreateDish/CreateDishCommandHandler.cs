@@ -1,6 +1,7 @@
-using System;
 using AutoMapper;
+
 using MediatR;
+
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.Exceptions;
 using Restaurants.Domain.RepositoryContracts;
@@ -19,7 +20,7 @@ public class CreateDishCommandHandler : IRequestHandler<CreateDishCommand, int>
     }
     public async Task<int> Handle(CreateDishCommand request, CancellationToken cancellationToken)
     {
-        var restaurant = await _unitOfWork.Restaurants.GetByIdAsync(request.RestaurantId);
+        var restaurant = await _unitOfWork.Restaurants.GetByIdAsync(request.RestaurantId).ConfigureAwait(false);
         if (restaurant == null)
         {
             throw new BadRequestException("Restaurant not found");
@@ -27,7 +28,7 @@ public class CreateDishCommandHandler : IRequestHandler<CreateDishCommand, int>
         var dish = _mapper.Map<Dish>(request);
         dish.Restaurant = restaurant;
         _unitOfWork.Dishes.Add(dish);
-        await _unitOfWork.SaveChangesAsync();
+        await _unitOfWork.SaveChangesAsync().ConfigureAwait(false);
         return dish.Id;
     }
 }

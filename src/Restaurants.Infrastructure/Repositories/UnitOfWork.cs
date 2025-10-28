@@ -1,4 +1,3 @@
-using System;
 using Restaurants.Domain.RepositoryContracts;
 using Restaurants.Infrastructure.Database;
 
@@ -42,6 +41,6 @@ public class UnitOfWork : IUnitOfWork
 
     public async Task<int> SaveChangesAsync()
     {
-        return await _appDbContext.SaveChangesAsync();
+        return await _appDbContext.SaveChangesAsync().ConfigureAwait(false);
     }
 }

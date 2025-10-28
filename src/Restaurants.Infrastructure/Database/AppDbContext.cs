@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+
 using Restaurants.Domain.Entities;
 using Restaurants.Infrastructure.Database.Seeders;
 
@@ -23,8 +24,14 @@ public class AppDbContext : IdentityDbContext<User>
         modelBuilder.Entity<Restaurant>().OwnsOne(r => r.Address);
     }
 
-    public DbSet<Restaurant> Restaurants { get; set; }
-    public DbSet<Dish> Dishes { get; set; }
+    public DbSet<Restaurant> Restaurants
+    {
+        get; set;
+    }
+    public DbSet<Dish> Dishes
+    {
+        get; set;
+    }
 
 }
 

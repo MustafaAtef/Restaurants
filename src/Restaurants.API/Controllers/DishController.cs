@@ -27,26 +27,30 @@ namespace Restaurants.API.Controllers
         {
             _validator.ValidateAndThrow(createDishCommand);
             createDishCommand.RestaurantId = restaurantId;
-            var dishId = await _mediator.Send(createDishCommand);
-            return CreatedAtAction(nameof(GetById), new { restaurantId = restaurantId, dishId = dishId }, null);
+            var dishId = await _mediator.Send(createDishCommand).ConfigureAwait(false);
+            return CreatedAtAction(nameof(GetById), new
+            {
+                restaurantId = restaurantId,
+                dishId = dishId
+            }, null);
         }
 
         [HttpGet]
         public async Task<ActionResult<List<DishDto>>> GetAll(int restaurantId)
         {
-            return await _mediator.Send(new GetAllDishesQuery { RestaurantId = restaurantId });
+            return await _mediator.Send(new GetAllDishesQuery { RestaurantId = restaurantId }).ConfigureAwait(false);
         }
 
         [HttpGet("{dishId}")]
         public async Task<ActionResult<DishDto>> GetById(int restaurantId, int dishId)
         {
-            return await _mediator.Send(new GetDishByIdQuery { RestaurantId = restaurantId, DishId = dishId });
+            return await _mediator.Send(new GetDishByIdQuery { RestaurantId = restaurantId, DishId = dishId }).ConfigureAwait(false);
         }
 
         [HttpDelete("{dishId}")]
         public async Task<IActionResult> Delete(int restaurantId, int dishId)
         {
-            await _mediator.Send(new DeleteDishCommand { RestaurantId = restaurantId, DishId = dishId });
+            await _mediator.Send(new DeleteDishCommand { RestaurantId = restaurantId, DishId = dishId }).ConfigureAwait(false);
             return NoContent();
         }
     }

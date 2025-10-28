@@ -41,9 +41,9 @@ public static class PresentationExtensions
 
 
         builder.Services.AddIdentityApiEndpoints<User>()
+        .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<AppDbContext>();
 
         builder.Services.AddAuthentication(IdentityConstants.BearerScheme);
-
     }
 }

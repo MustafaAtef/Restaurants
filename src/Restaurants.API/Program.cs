@@ -1,9 +1,9 @@
+using Restaurants.API.Extensions;
 using Restaurants.API.Middlewares;
 using Restaurants.Application.Extensions;
 using Restaurants.Domain.Entities;
 using Restaurants.Infrastructure.Database.Seeders;
 using Restaurants.Infrastructure.Extensions;
-using Restaurants.API.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,7 +15,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var restaurantsSeeder = scope.ServiceProvider.GetRequiredService<RestaurantsSeeder>();
-    await restaurantsSeeder.SeedAsync();
+    await restaurantsSeeder.SeedAsync().ConfigureAwait(false);
 }
 
 app.UseGlobalErrorHandling();

@@ -1,8 +1,6 @@
-using System;
-using AutoMapper;
 using MediatR;
+
 using Restaurants.Application.Dishes.Dtos;
-using Restaurants.Domain.Entities;
 using Restaurants.Domain.Exceptions;
 using Restaurants.Domain.RepositoryContracts;
 
@@ -20,7 +18,7 @@ public class GetAllDishesQueryHandler : IRequestHandler<GetAllDishesQuery, List<
     }
     public async Task<List<DishDto>> Handle(GetAllDishesQuery request, CancellationToken cancellationToken)
     {
-        var restaurant = await _unitOfWork.Restaurants.GetAsync(r => r.Id == request.RestaurantId, "Dishes");
+        var restaurant = await _unitOfWork.Restaurants.GetAsync(r => r.Id == request.RestaurantId, "Dishes").ConfigureAwait(false);
         if (restaurant == null)
         {
             throw new BadRequestException("Restaurant not found");

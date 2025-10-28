@@ -5,6 +5,14 @@ namespace Restaurants.Domain.Entities;
 
 public class User : IdentityUser
 {
-    public DateTime? DateOfBirth { get; set; }
-    public string? Nationality { get; set; }
+    public DateTime? DateOfBirth
+    {
+        get; set;
+    }
+    public string? Nationality
+    {
+        get; set;
+    }
+
+    public ICollection<Restaurant> Restaurants { get; set; } = new List<Restaurant>();
 }

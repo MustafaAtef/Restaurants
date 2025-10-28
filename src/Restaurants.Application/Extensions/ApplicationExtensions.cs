@@ -1,5 +1,7 @@
 using FluentValidation;
+
 using Microsoft.Extensions.DependencyInjection;
+
 using Restaurants.Application.Users.Services;
 
 namespace Restaurants.Application.Extensions;

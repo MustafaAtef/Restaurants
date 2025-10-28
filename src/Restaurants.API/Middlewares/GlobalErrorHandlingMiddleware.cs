@@ -1,8 +1,7 @@
-using System;
-using FluentValidation;
-using Restaurants.Domain.Exceptions;
-using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
+using Restaurants.Domain.Exceptions;
 
 namespace Restaurants.API.Middlewares;
 
@@ -19,7 +18,7 @@ public class GlobalErrorHandlingMiddleware
     {
         try
         {
-            await _next(context);
+            await _next(context).ConfigureAwait(false);
         }
         catch (ValidationException ex)
         {
@@ -32,7 +31,7 @@ public class GlobalErrorHandlingMiddleware
                 Status = (int)HttpStatusCode.BadRequest,
                 Title = "One or more validation errors occurred.",
             };
-            await context.Response.WriteAsJsonAsync(response);
+            await context.Response.WriteAsJsonAsync(response).ConfigureAwait(false);
         }
         catch (BadRequestException ex)
         {
@@ -46,7 +45,7 @@ public class GlobalErrorHandlingMiddleware
             context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
             context.Response.ContentType = "application/json";
 
-            await context.Response.WriteAsJsonAsync(response);
+            await context.Response.WriteAsJsonAsync(response).ConfigureAwait(false);
         }
         catch (UniqueException ex)
         {
@@ -60,7 +59,7 @@ public class GlobalErrorHandlingMiddleware
             context.Response.StatusCode = (int)HttpStatusCode.Conflict;
             context.Response.ContentType = "application/json";
 
-            await context.Response.WriteAsJsonAsync(response);
+            await context.Response.WriteAsJsonAsync(response).ConfigureAwait(false);
         }
         catch (UnAuthenticatedException ex)
         {
@@ -74,7 +73,7 @@ public class GlobalErrorHandlingMiddleware
             context.Response.StatusCode = (int)HttpStatusCode.Unauthorized;
             context.Response.ContentType = "application/json";
 
-            await context.Response.WriteAsJsonAsync(response);
+            await context.Response.WriteAsJsonAsync(response).ConfigureAwait(false);
         }
         catch (UnAuthorizedException ex)
         {
@@ -88,7 +87,7 @@ public class GlobalErrorHandlingMiddleware
             context.Response.StatusCode = (int)HttpStatusCode.Forbidden;
             context.Response.ContentType = "application/json";
 
-            await context.Response.WriteAsJsonAsync(response);
+            await context.Response.WriteAsJsonAsync(response).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
@@ -103,7 +102,7 @@ public class GlobalErrorHandlingMiddleware
             context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
             context.Response.ContentType = "application/json";
 
-            await context.Response.WriteAsJsonAsync(response);
+            await context.Response.WriteAsJsonAsync(response).ConfigureAwait(false);
         }
     }
 }

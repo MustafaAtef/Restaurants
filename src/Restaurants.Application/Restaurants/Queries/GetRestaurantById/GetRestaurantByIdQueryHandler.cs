@@ -1,5 +1,7 @@
 using AutoMapper;
+
 using MediatR;
+
 using Restaurants.Application.Restaurants.Dtos;
 using Restaurants.Domain.Exceptions;
 using Restaurants.Domain.RepositoryContracts;
@@ -18,7 +20,7 @@ public class GetRestaurantByIdQueryHandler : IRequestHandler<GetRestaurantByIdQu
     }
     public async Task<RestaurantDto> Handle(GetRestaurantByIdQuery request, CancellationToken cancellationToken)
     {
-        var restaurant = await _unitOfWork.Restaurants.GetAsync(r => r.Id == request.Id, "Dishes");
+        var restaurant = await _unitOfWork.Restaurants.GetAsync(r => r.Id == request.Id, "Dishes").ConfigureAwait(false);
         if (restaurant == null)
         {
             throw new BadRequestException("Restaurant not found");

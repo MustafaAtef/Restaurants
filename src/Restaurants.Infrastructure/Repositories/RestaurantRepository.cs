@@ -1,4 +1,5 @@
-using System;
+using Microsoft.EntityFrameworkCore;
+
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.RepositoryContracts;
 using Restaurants.Infrastructure.Database;
@@ -9,5 +10,13 @@ public class RestaurantRepository : Repository<Restaurant>, IRestaurantRepositor
 {
     public RestaurantRepository(AppDbContext context) : base(context)
     {
+    }
+
+    private AppDbContext _appDbContext => (AppDbContext)_context;
+
+    public async Task<int> CountRestaurantsByUserIdAsync(string userId)
+    {
+
+        return await _appDbContext.Set<Restaurant>().CountAsync(r => r.OwnerId == userId).ConfigureAwait(false);
     }
 }

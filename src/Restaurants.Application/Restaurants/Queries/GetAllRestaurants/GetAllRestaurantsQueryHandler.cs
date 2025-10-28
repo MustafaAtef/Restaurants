@@ -1,4 +1,5 @@
 using MediatR;
+
 using Restaurants.Application.Restaurants.Dtos;
 using Restaurants.Domain.RepositoryContracts;
 
@@ -16,7 +17,7 @@ public class GetAllRestaurantsQueryHandler : IRequestHandler<GetAllRestaurantsQu
     }
     public async Task<List<RestaurantDto>> Handle(GetAllRestaurantsQuery request, CancellationToken cancellationToken)
     {
-        var restaurants = await _unitOfWork.Restaurants.GetAllAsync("Dishes");
+        var restaurants = await _unitOfWork.Restaurants.GetAllAsync("Dishes").ConfigureAwait(false);
         return _mapper.Map<List<RestaurantDto>>(restaurants);
     }
 }

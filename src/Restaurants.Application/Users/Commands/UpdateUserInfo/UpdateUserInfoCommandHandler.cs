@@ -1,6 +1,7 @@
-using System;
 using MediatR;
+
 using Microsoft.AspNetCore.Identity;
+
 using Restaurants.Application.Users.Services;
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.Exceptions;
@@ -27,13 +28,13 @@ public class UpdateUserInfoCommandHandler : IRequestHandler<UpdateUserInfoComman
         {
             throw new UnAuthenticatedException("User is not authenticated");
         }
-        var userDB = await _userStore.FindByIdAsync(user.Id.ToString(), cancellationToken);
+        var userDB = await _userStore.FindByIdAsync(user.Id.ToString(), cancellationToken).ConfigureAwait(false);
         if (userDB == null)
         {
             throw new UnAuthenticatedException($"User is not authenticated");
         }
         userDB.DateOfBirth = request.DateOfBirth;
         userDB.Nationality = request.Nationality;
-        await _userStore.UpdateAsync(userDB, cancellationToken);
+        await _userStore.UpdateAsync(userDB, cancellationToken).ConfigureAwait(false);
     }
 }

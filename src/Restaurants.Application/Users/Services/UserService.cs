@@ -1,5 +1,7 @@
 using System.Security.Claims;
+
 using Microsoft.AspNetCore.Http;
+
 using Restaurants.Application.Users.Dto;
 
 namespace Restaurants.Application.Users.Services;
