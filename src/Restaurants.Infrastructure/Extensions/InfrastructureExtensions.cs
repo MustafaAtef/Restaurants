@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-using Restaurants.Domain.Interfaces;
+using Restaurants.Application.Interfaces;
 using Restaurants.Domain.RepositoryContracts;
 using Restaurants.Infrastructure.Authorization.Constants;
 using Restaurants.Infrastructure.Authorization.Requirements;

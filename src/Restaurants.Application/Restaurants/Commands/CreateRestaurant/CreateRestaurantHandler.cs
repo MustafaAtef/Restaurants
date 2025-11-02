@@ -6,7 +6,7 @@ using Restaurants.Application.Users.Services;
 using Restaurants.Domain.Constants;
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.Exceptions;
-using Restaurants.Domain.Interfaces;
+using Restaurants.Application.Interfaces;
 using Restaurants.Domain.RepositoryContracts;
 
 namespace Restaurants.Application.Restaurants.Commands.CreateRestaurant;

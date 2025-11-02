@@ -1,7 +1,7 @@
 using MediatR;
 
 using Restaurants.Domain.Exceptions;
-using Restaurants.Domain.Interfaces;
+using Restaurants.Application.Interfaces;
 using Restaurants.Domain.RepositoryContracts;
 
 namespace Restaurants.Application.Restaurants.Commands.DeleteRestaurant;
